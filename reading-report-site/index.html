@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <!-- 中文编码 -->
+  <meta charset="UTF-8" />
+  <!-- 移动端适配：响应式视口 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="吉林铁道职业技术大学毕业生读书报告查询网站，输入姓名即可生成专属毕业读书报告。" />
+  <!-- 页面标题 -->
+  <title>吉林铁道职业技术大学毕业生读书报告查询网站</title>
+  <!-- favicon：使用学校校徽 -->
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <!-- 引入页面样式 -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- ============ 顶部 Header（渐变背景） ============ -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-emblem">
+          <!-- 学校校徽 -->
+          <img src="assets/logo.jpg" alt="吉林铁道职业技术大学校徽" class="header-logo" />
+        </div>
+        <p class="school-name">吉林铁道职业技术大学</p>
+        <h1 class="site-title">毕业生读书报告查询网站</h1>
+        <p class="site-subtitle">输入姓名，生成你的专属毕业读书报告</p>
+      </div>
+    </header>
+
+    <!-- ============ 主体内容 ============ -->
+    <main class="main">
+
+      <!-- 查询卡片（打印 / 导出 PDF 时隐藏） -->
+      <section class="card query-card no-print" id="querySection" aria-label="姓名查询区域">
+        <label class="field-label" for="nameInput">姓名查询</label>
+        <div class="search-row">
+          <input type="text" id="nameInput" class="name-input" placeholder="请输入你的姓名" autocomplete="off"
+            maxlength="20" aria-describedby="hint" />
+          <div class="btn-group">
+            <button type="button" id="searchBtn" class="btn btn-primary">生成报告</button>
+            <button type="button" id="resetBtn" class="btn btn-ghost">重新查询</button>
+          </div>
+        </div>
+        <p class="hint" id="hint">
+          提示：输入完整姓名可直接生成报告；输入部分姓名将进行模糊匹配；支持按下回车键快捷查询。
+        </p>
+      </section>
+
+      <!-- 候选姓名列表（匹配到多位同学时显示） -->
+      <section class="card candidate-card no-print" id="candidateSection" hidden aria-label="候选姓名列表">
+        <p class="candidate-tip">查询到多位同名 / 相近姓名的同学，请点击选择你的姓名：</p>
+        <div class="candidate-list" id="candidateList"></div>
+      </section>
+
+      <!-- 消息提示 / 空状态（无结果、数据异常等） -->
+      <section class="message no-print" id="messageBox" hidden role="status" aria-live="polite"></section>
+
+      <!-- 报告区域 -->
+      <section id="reportSection" hidden>
+        <!-- 仅此卡片会被导出为 PDF（信纸 / 纪念卡片样式） -->
+        <article class="report-card" id="reportCard">
+          <!-- 报告内容由 script.js 动态渲染 -->
+        </article>
+
+        <!-- 报告操作按钮（打印 / 导出 PDF 时隐藏） -->
+        <div class="report-actions no-print" id="reportActions">
+          <button type="button" id="exportBtn" class="btn btn-primary">导出 PDF</button>
+          <button type="button" id="printBtn" class="btn btn-secondary">打印报告</button>
+          <button type="button" id="resetBtn2" class="btn btn-ghost">重新查询</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ============ 页脚 ============ -->
+    <footer class="site-footer no-print">
+      <p>吉林铁道职业技术大学图书馆 · 毕业生读书纪念</p>
+      <p class="footer-sub">墨香为伴 · 铁轨为途 · 前程坦荡</p>
+    </footer>
+
+  </div>
+
+  <!-- ============ 脚本引入（顺序重要） ============ -->
+  <!-- 1) 静态借阅数据 -->
+  <script src="data.js"></script>
+  <!-- 2) html2pdf.js（CDN，用于导出 PDF；离线时导出功能会给出友好提示） -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <!-- 3) 业务逻辑：查询、渲染、导出 -->
+  <script src="script.js"></script>
+</body>
+
+</html>

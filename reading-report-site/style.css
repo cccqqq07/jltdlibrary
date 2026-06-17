@@ -1,0 +1,674 @@
+/* ============================================================
+   吉林铁道职业技术大学 · 毕业生读书报告查询网站
+   style.css —— 页面样式
+   设计风格：庄重、简洁、有毕业纪念感、铁路 + 书香氛围
+   配色：铁路深蓝（主） / 墨绿（辅） / 米白浅灰（背景） / 暖金（强调）
+   ============================================================ */
+
+/* ---------- 1. 全局变量与基础样式 ---------- */
+:root {
+  --color-primary: #0b3d66;        /* 铁路深蓝 主色 */
+  --color-primary-dark: #082c4b;   /* 更深的蓝，用于渐变 */
+  --color-primary-light: #15527f;  /* 较亮的蓝 */
+  --color-accent: #c79a3a;         /* 暖金 强调色 */
+  --color-accent-soft: #e6c878;    /* 浅金 */
+  --color-green: #1f5c4d;          /* 墨绿 辅助色 */
+  --color-paper: #fbf8f1;          /* 信纸米白 */
+  --color-bg: #eef1f5;             /* 页面浅灰背景 */
+  --color-bg-warm: #f4f1ea;        /* 米白背景 */
+  --color-text: #233140;           /* 正文深灰蓝 */
+  --color-text-soft: #5b6b7a;      /* 次要文字 */
+  --color-border: #dfe4ea;         /* 边框 */
+  --radius: 14px;
+  --radius-sm: 9px;
+  --shadow-card: 0 10px 30px rgba(11, 61, 102, 0.10);
+  --shadow-soft: 0 4px 14px rgba(11, 61, 102, 0.08);
+  --max-width: 960px;
+  --font-cn: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-ui);
+  color: var(--color-text);
+  background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-warm) 100%);
+  background-attachment: fixed;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* ---------- 2. 页面容器 ---------- */
+.page {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 18px 48px;
+}
+
+.main {
+  margin-top: -42px;          /* 让首张卡片轻微叠在 header 渐变上 */
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- 3. 顶部 Header（渐变背景） ---------- */
+.site-header {
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 55%, var(--color-primary-light) 100%);
+  color: #fff;
+  border-radius: 0 0 26px 26px;
+  padding: 40px 20px 64px;
+  text-align: center;
+  position: relative;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+/* header 底部金色装饰线 */
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--color-accent), var(--color-accent-soft), var(--color-accent), transparent);
+}
+
+.header-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.header-emblem {
+  color: var(--color-accent-soft);
+  margin-bottom: 10px;
+}
+
+/* 校徽图片样式 */
+.header-logo {
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+  border: 2px solid rgba(230, 200, 120, 0.55);
+}
+
+.school-name {
+  font-family: var(--font-cn);
+  font-size: 20px;
+  letter-spacing: 4px;
+  margin: 0 0 6px;
+  opacity: 0.96;
+}
+
+.site-title {
+  font-family: var(--font-cn);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin: 0 0 12px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.site-subtitle {
+  font-size: 15px;
+  letter-spacing: 1px;
+  margin: 0;
+  color: var(--color-accent-soft);
+}
+
+/* ---------- 4. 通用卡片 ---------- */
+.card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 26px 28px;
+  margin-bottom: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- 5. 查询卡片 ---------- */
+.query-card {
+  border-top: 4px solid var(--color-primary);
+}
+
+.field-label {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.search-row {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+/* ---------- 6. 输入框 ---------- */
+.name-input {
+  flex: 1 1 240px;
+  min-width: 0;
+  font-size: 16px;
+  padding: 13px 16px;
+  border: 1.6px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: #fcfcfd;
+  color: var(--color-text);
+  transition: border-color 0.18s, box-shadow 0.18s;
+  font-family: var(--font-ui);
+}
+
+.name-input::placeholder {
+  color: #9aa7b4;
+}
+
+.name-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(11, 61, 102, 0.14);
+  background: #fff;
+}
+
+/* ---------- 7. 按钮 ---------- */
+.btn-group {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.18s, background 0.18s, color 0.18s;
+  white-space: nowrap;
+}
+
+.btn:focus-visible {
+  outline: 3px solid rgba(199, 154, 58, 0.6);
+  outline-offset: 2px;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* 主按钮：铁路蓝 */
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(11, 61, 102, 0.28);
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-light);
+}
+
+/* 次按钮：墨绿 */
+.btn-secondary {
+  background: var(--color-green);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(31, 92, 77, 0.26);
+}
+
+.btn-secondary:hover {
+  background: #266b59;
+}
+
+/* 幽灵按钮：描边 */
+.btn-ghost {
+  background: #fff;
+  color: var(--color-primary);
+  border: 1.6px solid var(--color-primary);
+}
+
+.btn-ghost:hover {
+  background: rgba(11, 61, 102, 0.06);
+}
+
+/* ---------- 8. 操作提示文字 ---------- */
+.hint {
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: var(--color-text-soft);
+  line-height: 1.7;
+}
+
+/* ---------- 9. 候选姓名列表 ---------- */
+.candidate-card {
+  border-top: 4px solid var(--color-accent);
+}
+
+.candidate-tip {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--color-text-soft);
+}
+
+.candidate-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.candidate-btn {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  padding: 10px 18px;
+  background: #fff;
+  color: var(--color-primary);
+  border: 1.5px solid var(--color-primary);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.16s, color 0.16s, transform 0.12s;
+}
+
+.candidate-btn:hover {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.candidate-btn:active {
+  transform: translateY(1px);
+}
+
+.candidate-btn:focus-visible {
+  outline: 3px solid rgba(199, 154, 58, 0.6);
+  outline-offset: 2px;
+}
+
+/* ---------- 10. 消息 / 空状态提示 ---------- */
+.message {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  padding: 28px 24px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--color-text-soft);
+  border: 1px dashed var(--color-border);
+  margin-bottom: 22px;
+}
+
+.message.error {
+  color: #9a3b2f;
+  border-color: #e7c3bd;
+  background: #fdf6f4;
+}
+
+.message .message-icon {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+/* ---------- 11. 报告卡片（信纸 / 纪念卡片样式） ---------- */
+.report-card {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0)) ,
+    var(--color-paper);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 48px 52px 44px;
+  position: relative;
+  border: 1px solid #ece3cf;
+  /* 信纸外圈的细金边 */
+  outline: 2px solid rgba(199, 154, 58, 0.18);
+  outline-offset: -10px;
+  color: #2b3a47;
+}
+
+/* 顶部装饰色带 */
+.report-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent), var(--color-green));
+}
+
+.report-head {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+/* 报告卡片中的校徽 */
+.report-logo {
+  display: block;
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  background: #fff;
+  padding: 4px;
+  border: 1.5px solid rgba(199, 154, 58, 0.4);
+  box-shadow: 0 2px 8px rgba(11, 61, 102, 0.12);
+}
+
+.report-school {
+  font-family: var(--font-cn);
+  font-size: 17px;
+  letter-spacing: 3px;
+  color: var(--color-primary);
+  margin: 0 0 6px;
+}
+
+.report-title {
+  font-family: var(--font-cn);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: var(--color-primary-dark);
+  margin: 0;
+}
+
+.report-badge {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--color-green);
+  background: rgba(31, 92, 77, 0.08);
+  border: 1px solid rgba(31, 92, 77, 0.2);
+  border-radius: 999px;
+  padding: 4px 14px;
+  letter-spacing: 1px;
+}
+
+/* 分隔线 */
+.report-divider {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(199, 154, 58, 0.6), transparent);
+  margin: 22px 0 26px;
+}
+
+/* 报告正文：行距大，适合阅读 */
+.report-body {
+  font-family: var(--font-cn);
+  font-size: 17px;
+  line-height: 2.1;
+  color: #2b3a47;
+}
+
+.report-salutation {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  margin: 0 0 16px;
+}
+
+.report-para {
+  margin: 0 0 16px;
+  text-indent: 2em;
+  text-align: justify;
+}
+
+.report-list-title {
+  margin: 24px 0 12px;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-indent: 2em;
+}
+
+/* 借阅记录列表 */
+.report-records {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 18px 22px;
+  background: rgba(11, 61, 102, 0.035);
+  border-left: 3px solid var(--color-accent);
+  border-radius: 6px;
+}
+
+.record-item {
+  padding: 7px 0;
+  line-height: 1.9;
+  border-bottom: 1px dashed rgba(11, 61, 102, 0.12);
+}
+
+.record-item:last-child {
+  border-bottom: none;
+}
+
+.record-time {
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+  margin-right: 6px;
+}
+
+.record-verb {
+  color: var(--color-text-soft);
+  margin: 0 4px;
+}
+
+.record-author {
+  color: var(--color-green);
+}
+
+.record-book {
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+/* 落款署名 */
+.report-signature {
+  margin-top: 30px;
+  text-align: right;
+  font-family: var(--font-cn);
+}
+
+.report-signature .sig-org {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  letter-spacing: 2px;
+}
+
+.report-signature .sig-date {
+  font-size: 14px;
+  color: var(--color-text-soft);
+  margin-top: 6px;
+  letter-spacing: 1px;
+}
+
+/* 印章式装饰 */
+.report-seal {
+  position: absolute;
+  right: 48px;
+  bottom: 40px;
+  width: 78px;
+  height: 78px;
+  border: 2.5px solid rgba(176, 58, 46, 0.55);
+  border-radius: 50%;
+  color: rgba(176, 58, 46, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-cn);
+  font-size: 13px;
+  line-height: 1.25;
+  letter-spacing: 1px;
+  transform: rotate(-8deg);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* ---------- 12. 报告操作按钮区 ---------- */
+.report-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin: 22px 0 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------- 13. 页脚 ---------- */
+.site-footer {
+  text-align: center;
+  color: var(--color-text-soft);
+  font-size: 13px;
+  margin-top: 30px;
+  line-height: 1.8;
+}
+
+.site-footer .footer-sub {
+  color: var(--color-accent);
+  letter-spacing: 2px;
+  margin: 4px 0 0;
+}
+
+/* ============================================================
+   14. 手机端响应式（按钮纵向排列、字体与边距缩小）
+   ============================================================ */
+@media (max-width: 640px) {
+  .page {
+    padding: 0 12px 36px;
+  }
+
+  .site-header {
+    padding: 30px 16px 54px;
+    border-radius: 0 0 20px 20px;
+  }
+
+  .school-name {
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+
+  .site-title {
+    font-size: 23px;
+    letter-spacing: 2px;
+  }
+
+  .site-subtitle {
+    font-size: 13px;
+  }
+
+  .card {
+    padding: 20px 16px;
+  }
+
+  /* 查询区：输入框与按钮整体纵向排列 */
+  .search-row {
+    flex-direction: column;
+  }
+
+  .btn-group {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  /* 报告卡片：缩小内边距与字号 */
+  .report-card {
+    padding: 30px 20px 30px;
+    outline-offset: -7px;
+  }
+
+  .report-title {
+    font-size: 21px;
+    letter-spacing: 3px;
+  }
+
+  .report-body {
+    font-size: 15.5px;
+    line-height: 2;
+  }
+
+  .report-salutation {
+    font-size: 17px;
+  }
+
+  .report-records {
+    padding: 14px 14px;
+  }
+
+  /* 报告操作按钮纵向排列 */
+  .report-actions {
+    flex-direction: column;
+  }
+
+  .report-seal {
+    right: 20px;
+    bottom: 22px;
+    width: 64px;
+    height: 64px;
+    font-size: 11px;
+  }
+}
+
+/* ============================================================
+   15. 打印样式 @media print
+   打印时隐藏：查询区、候选姓名、导出按钮、打印按钮、重新查询按钮
+   仅保留报告卡片
+   ============================================================ */
+@media print {
+
+  /* 所有标记 no-print 的元素都隐藏（含查询区、候选区、各操作按钮、页脚） */
+  .no-print,
+  .site-header,
+  .query-card,
+  .candidate-card,
+  .message,
+  .report-actions,
+  .site-footer {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+
+  .main {
+    margin-top: 0;
+  }
+
+  /* 报告卡片以纯净样式打印 */
+  .report-card {
+    box-shadow: none;
+    border: 1px solid #d8cfb8;
+    outline: none;
+    margin: 0;
+    padding: 24px 28px;
+  }
+
+  .record-item {
+    /* 避免单条记录被分页截断 */
+    page-break-inside: avoid;
+  }
+}
